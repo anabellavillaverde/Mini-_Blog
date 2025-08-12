@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ post.titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h1>{{ post.titulo }}</h1>
+    <p><em>
+        Publicado el: {{ post.fecha_creacion.strftime('%d/%m/%Y %H:%M') if post.fecha_creacion else 'Fecha no disponible' }}
+        por {{ post.usuario.nombre if post.usuario else 'Autor desconocido' }}
+        {% if post.categoria %} - Categoría: {{ post.categoria.nombre }}{% endif %}
+    </em></p>
+
+    <div>
+        <p>{{ post.contenido }}</p>
+    </div>
+
+    <hr />
+
+    <h2>Comentarios</h2>
+    <ul>
+        {% for comentario in post.comentarios %}
+            <li>
+                <strong>{{ comentario.autor.nombre if comentario.autor else 'Anónimo' }}</strong> dijo:<br />
+                {{ comentario.texto }} <br />
+                <small><em>{{ comentario.fecha_creacion.strftime('%d/%m/%Y %H:%M') if comentario.fecha_creacion else '' }}</em></small>
+            </li>
+        {% else %}
+            <li>No hay comentarios aún.</li>
+        {% endfor %}
+    </ul>
+
+    <hr />
+
+    <h3>Agregar un comentario</h3>
+    <form method="POST" action="{{ url_for('comentar', post_id=post.id) }}">
+        <textarea name="texto" rows="4" required></textarea><br /><br />
+        <button type="submit">Publicar comentario</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+    </div>
+</body>
+</html>
+
