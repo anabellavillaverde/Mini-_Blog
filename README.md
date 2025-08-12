@@ -1,4 +1,4 @@
-# Mini Blog  enFlask
+# Mini Blog  en Flask
 
 ## Integrantes: Villaverde Anabella
 
