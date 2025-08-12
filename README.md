@@ -1,5 +1,7 @@
 # Mini Blog  enFlask
 
+## Integrantes: Villaverde Anabella
+
 Proyecto en Flask que simula un mini blog donde los usuarios pueden crear posteos, comentar y categorizar entradas.
 
 ## Funcionalidades
